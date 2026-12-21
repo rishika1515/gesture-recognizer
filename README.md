@@ -43,3 +43,34 @@ Press `q` to quit any window.
 
 ## Tools
 Python 3.11, OpenCV, MediaPipe, scikit-learn, NumPy
+
+## Model Performance and Evaluation
+
+The gesture recognition model uses a Random Forest classifier with 200 estimators to classify four hand gestures: thumbs up, peace, fist, and open palm.
+
+### Dataset
+
+- Total samples: 676
+- Number of gesture classes: 4
+- Features per sample: 42 normalized hand landmark coordinates extracted using MediaPipe.
+- Data was collected using a webcam in a single recording session.
+
+### Evaluation Results
+
+| Metric | Result |
+|---|---:|
+| Train-test split accuracy | 100% |
+| 5-fold cross-validation accuracy | 84.46% |
+
+The model achieved 100% accuracy on the random test split. However, the 5-fold cross-validation accuracy was approximately 84.46%.
+
+Since the dataset was collected in a single session, consecutive frames may contain highly similar hand positions. Random splitting can therefore result in data leakage and overly optimistic test performance.
+
+The results should be considered preliminary rather than evidence of generalization to completely new recording sessions.
+
+### Future Improvements
+
+- Collect gesture samples across multiple recording sessions.
+- Balance the number of samples across gesture classes.
+- Evaluate performance on independently collected data.
+- Improve robustness under different lighting conditions, hand orientations, and camera distances.
